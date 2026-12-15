@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off Script Podcast Co | with Brooke and Robin</title>
+<meta name="description" content="Two friends, one table, real conversations about life, business, faith and friendship. Pour a glass and pull up a chair.">
+<meta property="og:title" content="Off Script with Brooke and Robin">
+<meta property="og:description" content="Two friends, one table, real conversations about life, business, faith and friendship. Pour a glass and pull up a chair.">
+<meta property="og:image" content="https://offscriptpodco.com/img/share.jpg">
+<meta property="og:url" content="https://offscriptpodco.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0E4F55; --teal-deep:#0a3a3f; --rasp:#C0275F; --rasp-deep:#9c1f4d;
+  --cream:#F7F0E4; --coral:#F2805F; --ink:#1d1a1c;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:700}
+
+/* nav */
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:var(--serif);font-style:italic;font-weight:700;font-size:26px;text-decoration:none;letter-spacing:.2px}
+.brand .o{color:var(--cream)} .brand .s{color:var(--cream)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--cream);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;color:var(--cream);
+  background-color:var(--teal);background-image:linear-gradient(90deg,var(--rasp) 0 var(--split),var(--teal) var(--split) 100%);
+  --split:min(calc(50% + 280px),calc(75% + 12px))}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:0;padding-top:110px}
+.hero-copy{padding:0 32px 96px 0;align-self:center}
+.hero h1{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(64px,10vw,132px);line-height:.92;letter-spacing:-.01em}
+.hero h1 .o{color:var(--teal)}
+.hero h1 .s{color:var(--cream)}
+.pill{display:inline-block;margin-top:22px;background:var(--cream);color:var(--teal);border-radius:999px;padding:9px 20px;font-weight:600;font-size:17px}
+.pill b{color:var(--rasp)}
+.lede{margin-top:26px;font-size:19px;max-width:440px;color:var(--cream)}
+.listen{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--cream);color:var(--ink);text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:600;font-size:14.5px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.soon{background:transparent;color:var(--cream);border:1.5px solid rgba(247,240,228,.55);cursor:default}
+.btn.soon:hover{transform:none}
+.btn.soon small{font-weight:500;opacity:.75;font-size:12px}
+.hero-photo{position:relative;display:flex;justify-content:center;align-self:end}
+.hero-photo::before{content:"";position:absolute;left:50%;top:6%;width:min(560px,90%);height:82%;transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background-image:radial-gradient(ellipse at 50% 45%,rgba(247,240,228,.30) 0%,rgba(247,240,228,.10) 45%,rgba(247,240,228,0) 70%)}
+.hero-photo img{position:relative;height:min(78vh,700px);width:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.30))}
+
+/* sections */
+section{padding:110px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rasp)}
+h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(38px,5vw,58px);line-height:1.05;color:var(--teal);margin-top:10px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.intro p{font-size:19px;margin-top:22px;max-width:520px}
+.pillars{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pillars li{background:#fff;border-radius:18px;padding:22px 22px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pillars li span{display:block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--teal)}
+.pillars li:nth-child(odd) span{color:var(--rasp)}
+.pillars li p{font-size:15px;margin-top:4px;color:#4a4446}
+
+/* hosts */
+.hosts{background:#fff}
+.host-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.host{border-radius:26px;overflow:hidden;color:var(--cream);display:flex;flex-direction:column}
+.host.b{background:var(--rasp)} .host.r{background:var(--teal)}
+.host .ph{position:relative;height:360px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.host.b .ph{background-color:var(--rasp);background-image:radial-gradient(ellipse 60% 75% at 50% 42%,#e0628d 0%,rgba(192,39,95,0) 70%)}
+.host.r .ph{background-color:var(--teal);background-image:radial-gradient(ellipse 60% 75% at 50% 42%,#2d7f86 0%,rgba(14,79,85,0) 70%)}
+.host .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
+.host.b .ph::after{background-image:linear-gradient(180deg,rgba(192,39,95,0),var(--rasp))}
+.host.r .ph::after{background-image:linear-gradient(180deg,rgba(14,79,85,0),var(--teal))}
+.host .ph img{position:relative;height:100%;width:auto;object-fit:cover;object-position:top;filter:drop-shadow(0 10px 24px rgba(0,0,0,.28))}
+.host .tx{padding:28px 32px 34px}
+.host h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:40px;line-height:1}
+.host .role{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:10px}
+.host p{margin-top:14px;font-size:16.5px}
+
+/* episodes */
+.ep{margin-top:44px;display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;background:#fff;border-radius:26px;padding:28px}
+.ep img{border-radius:16px;width:100%}
+.ep .num{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rasp)}
+.ep h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:36px;color:var(--teal);margin-top:6px;line-height:1.1}
+.ep p{margin-top:12px;font-size:17px;max-width:560px}
+.tag{display:inline-block;margin-top:18px;background:var(--cream);color:var(--teal);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
+
+/* follow */
+.follow{background-color:var(--teal);color:var(--cream);text-align:center}
+.follow h2{color:var(--cream)}
+.follow p{margin:14px auto 0;max-width:520px;font-size:18px;opacity:.9}
+.socials{margin-top:34px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.socials a{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(247,240,228,.5);border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:600;font-size:15px}
+.socials a:hover{background:var(--cream);color:var(--teal)}
+.socials svg{width:18px;height:18px}
+
+footer{background:var(--teal-deep);color:rgba(247,240,228,.75);font-size:14px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--cream)}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero{background-image:none;background-color:var(--rasp);min-height:0;display:block}
+  .hero .wrap{grid-template-columns:1fr;padding:96px 0 0;text-align:center}
+  .hero-copy{padding:0 24px 44px}
+  .hero-photo{background-color:var(--teal);background-image:linear-gradient(90deg,var(--rasp) 0 50%,var(--teal) 50% 100%);padding-top:36px}
+  .lede{margin-left:auto;margin-right:auto}
+  .listen{justify-content:center}
+  .hero-photo img{height:58vh}
+  .intro,.host-grid,.ep{grid-template-columns:1fr}
+  .intro{gap:36px}
+  .ep img{max-width:320px}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="o">Off</span> <span class="s">Script</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#hosts">Hosts</a></li>
+      <li><a href="#episodes">Episodes</a></li>
+      <li><a href="#follow">Follow</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span class="o">Off</span> <span class="s">Script</span></h1>
+      <span class="pill">with Brooke <b>+</b> Robin</span>
+      <p class="lede">Two friends, one table, real conversations about life, business, faith and friendship. Pour a glass and pull up a chair.</p>
+      <div class="listen" id="listen">
+        <span class="btn soon" data-platform="spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.1a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9a.82.82 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.82.82 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1Zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7Z"/></svg>Spotify <small>coming soon</small></span>
+        <span class="btn soon" data-platform="apple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 0-3.2 15.3c.1-.6.2-1.3.3-1.9A6.5 6.5 0 1 1 18.5 10c0 2.4-1.3 4.4-3.2 5.5l.3 1.9A8 8 0 0 0 12 2Zm0 3.2a4.8 4.8 0 0 0-2.7 8.8l.2-1.4a3.4 3.4 0 1 1 5 0l.2 1.4A4.8 4.8 0 0 0 12 5.2Zm0 3.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm0 4.4c-1 0-1.8.5-1.8 1.4 0 1.1.5 4.6.8 6.1.1.6.5.8 1 .8s.9-.2 1-.8c.3-1.5.8-5 .8-6.1 0-.9-.8-1.4-1.8-1.4Z"/></svg>Apple Podcasts <small>coming soon</small></span>
+        <span class="btn soon" data-platform="amazon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4v10.5a3 3 0 1 1-2-2.8V6l10-2v8.5a3 3 0 1 1-2-2.8V6.4L9 7.6V4Z"/></svg>Amazon Music <small>coming soon</small></span>
+        <a class="btn" href="https://www.youtube.com/@offscriptpodco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7.6a3 3 0 0 0-2.1-2.1C18 5 12 5 12 5s-6 0-7.9.5A3 3 0 0 0 2 7.6 31 31 0 0 0 1.5 12c0 1.5.2 3 .5 4.4a3 3 0 0 0 2.1 2.1C6 19 12 19 12 19s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.4.5-2.9.5-4.4s-.2-3-.5-4.4ZM10 15V9l5.2 3L10 15Z"/></svg>YouTube</a>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="img/duo.webp" alt="Brooke and Robin raising a glass" width="419" height="713"></div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap intro">
+    <div>
+      <div class="eyebrow">The show</div>
+      <h2>Dinner with friends, minus the script.</h2>
+      <p>Off Script is what happens when two friends who have built real careers sit down at a good table and stop performing. No pitch, no polish, just the honest version of life, money, faith and the friendships that hold it all together.</p>
+      <p>New conversations from Oklahoma City, recorded wherever the wine is good and the chairs are comfortable.</p>
+    </div>
+    <ul class="pillars">
+      <li><span>Friendship</span><p>The kind that shows up, every time.</p></li>
+      <li><span>Business</span><p>Careers, money and the lessons nobody prints.</p></li>
+      <li><span>Faith</span><p>Felt in every story, never preached.</p></li>
+      <li><span>Real life</span><p>The parts most people keep off the record.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hosts" id="hosts">
+  <div class="wrap">
+    <div class="eyebrow">Your hosts</div>
+    <h2>Two sides of one table.</h2>
+    <div class="host-grid">
+      <article class="host b">
+        <div class="ph"><img src="img/brooke.webp" alt="Brooke Gagliardi" loading="lazy"></div>
+        <div class="tx">
+          <h3>Brooke</h3>
+          <div class="role">The truth teller</div>
+          <p>Brooke says the thing everyone else is thinking. Honest, funny and a connector at heart, she brings the real questions, the big laughs and the stories most people would keep to themselves.</p>
+        </div>
+      </article>
+      <article class="host r">
+        <div class="ph"><img src="img/robin.webp" alt="Robin Turney" loading="lazy"></div>
+        <div class="tx">
+          <h3>Robin</h3>
+          <div class="role">The storyteller</div>
+          <p>Robin always has the story that puts it all in perspective. Poised, grounded and warm, she brings the calm, the wisdom and the moments that make everyone want to pull up a chair.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="episodes">
+  <div class="wrap">
+    <div class="eyebrow">Episodes</div>
+    <h2>Pull up a chair.</h2>
+    <div class="ep">
+      <img src="img/cover.webp" alt="Off Script cover art" loading="lazy">
+      <div>
+        <div class="num">Episode one</div>
+        <h3>Where it all started</h3>
+        <p>Brooke and Robin sit down at Blockman's Chophouse to talk about how they met, why they started Off Script and what they would never say on the record anywhere else.</p>
+        <span class="tag">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="follow" id="follow">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--coral)">Follow along</div>
+    <h2>Stay off script with us.</h2>
+    <p>Clips, behind the scenes and the moments that did not make the episode.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/offscriptpodco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@off.script.podcas29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.8v3.1c-1.5 0-2.8-.4-4-1.2v6.1A5.8 5.8 0 1 1 10.8 9v3.2a2.7 2.7 0 1 0 2.7 2.7V3h3.1Z"/></svg>TikTok</a>
+      <a href="https://www.youtube.com/@offscriptpodco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7.6a3 3 0 0 0-2.1-2.1C18 5 12 5 12 5s-6 0-7.9.5A3 3 0 0 0 2 7.6 31 31 0 0 0 1.5 12c0 1.5.2 3 .5 4.4a3 3 0 0 0 2.1 2.1C6 19 12 19 12 19s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.4.5-2.9.5-4.4s-.2-3-.5-4.4ZM10 15V9l5.2 3L10 15Z"/></svg>YouTube</a>
+      <a href="https://www.threads.net/@offscriptpodco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 11.5c-.4-3-2.4-4.5-5-4.5-3 0-5 2.3-5 5.5S9 18 12 18c2.6 0 4.6-1.4 4.6-3.6 0-2.4-2.2-3.3-4.4-3.2-1.8.1-2.9 1-2.9 2.2 0 1.1 1 1.9 2.3 1.9 2.4 0 3.6-2 3.6-5"/></svg>Threads</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Off Script Podcast Co</span>
+    <span>Guests and partnerships: <a href="mailto:offscriptpodco@gmail.com">offscriptpodco@gmail.com</a></span>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>
