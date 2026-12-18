@@ -127,9 +127,10 @@ table.alllog td.n{white-space:pre-wrap}
 
 <script>
 // Backend settings. On this computer the local test server answers; online it is Supabase.
-const LOCAL = ['127.0.0.1', 'localhost'].includes(location.hostname);
-const API_URL = LOCAL ? location.origin : 'SUPABASE_URL_HERE';
-const API_KEY = LOCAL ? 'local' : 'SUPABASE_PUBLISHABLE_KEY_HERE';
+// Add ?live to a local address to test the local page against the real backend.
+const LOCAL = ['127.0.0.1', 'localhost'].includes(location.hostname) && !location.search.includes('live');
+const API_URL = LOCAL ? location.origin : 'https://anmatvjnskcbgsosxwol.supabase.co';
+const API_KEY = LOCAL ? 'local' : 'sb_publishable__A0lwtquu8IfQrpR02PDAw_y5uoL8SV';
 
 const token = new URLSearchParams(location.hash.slice(1)).get('k') || '';
 let DATA = null, FILTER = 'todo';
@@ -149,7 +150,7 @@ const whoName = (r, n) => r === 'admin' ? n + ' (Kinetic)' : n;
 async function call(fn, args) {
   const res = await fetch(`${API_URL}/rest/v1/rpc/${fn}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', apikey: API_KEY, authorization: `Bearer ${API_KEY}` },
+    headers: { 'content-type': 'application/json', apikey: API_KEY },
     body: JSON.stringify({ p_token: token, ...args })
   });
   const body = await res.json().catch(() => null);
