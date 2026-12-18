@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Off Script | Review</title>
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0E4F55; --teal-soft:#e3eeee; --rasp:#C0275F; --rasp-soft:#f6e1e8;
+  --cream:#F7F0E4; --card:#fffdf9; --coral:#F2805F; --ink:#1d1a1c; --soft:#6b6366; --line:#e6dccb;
+  --ok:#1f7a4d; --ok-soft:#e2f2e8; --warn:#b3261e; --warn-soft:#fbe4e1;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Poppins',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;font-size:15px}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:var(--teal);color:var(--cream);border-bottom:6px solid var(--rasp)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;line-height:1}
+.brand small{display:block;font-family:var(--sans);font-style:normal;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-top:6px}
+.me{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.me .dot{width:12px;height:12px;border-radius:50%;background:var(--cream)}
+.me.as-brooke .dot{background:var(--rasp);box-shadow:0 0 0 2px var(--cream)}
+.me.as-robin .dot{background:#2fa3a8;box-shadow:0 0 0 2px var(--cream)}
+main{padding:28px 0 80px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.intro h1{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(30px,4vw,42px);color:var(--teal);line-height:1.1}
+.intro p{color:var(--soft);max-width:560px;margin-top:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--teal);color:var(--cream)}
+.tabs .n{opacity:.7;margin-left:4px}
+.msg{padding:14px 18px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin:16px 0}
+.msg.err{background:var(--warn-soft);border-color:#f0b8b2;color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:999px;font-weight:500;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.item.over{border:2px solid var(--warn)}
+.item .head{display:flex;justify-content:space-between;gap:16px;padding:18px 20px 12px;flex-wrap:wrap}
+.item h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--teal);line-height:1.15}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px;color:var(--soft)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--cream);color:var(--teal);border:1px solid var(--line)}
+.status{align-self:flex-start;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;white-space:nowrap}
+.status.approved{background:var(--ok-soft);color:var(--ok)}
+.status.changes{background:#fdeadf;color:#a5431f}
+.status.waiting{background:var(--cream);color:var(--soft);border:1px solid var(--line)}
+.rounds{font-weight:600;color:var(--ink)}
+.overflag{margin:0 20px 12px;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+.desc{padding:0 20px 12px;color:var(--soft)}
+.vnote{margin:0 20px 12px;padding:10px 14px;border-left:3px solid var(--coral);background:var(--cream);border-radius:4px;font-size:14px}
+.preview{margin:0 20px;border-radius:10px;overflow:hidden;background:#1d1a1c;position:relative}
+.preview iframe,.preview video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#1d1a1c}
+.preview img{display:block;max-width:100%;max-height:520px;margin:0 auto}
+.preview .plain{padding:36px 20px;text-align:center;color:var(--cream)}
+.openlink{display:inline-block;margin:8px 20px 0;font-size:13px;font-weight:600}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 20px 18px}
+.host{border-radius:12px;padding:14px 16px;border:1.5px solid}
+.host.brooke{border-color:var(--rasp);background:var(--rasp-soft)}
+.host.robin{border-color:var(--teal);background:var(--teal-soft)}
+.host .who{font-family:var(--serif);font-style:italic;font-weight:700;font-size:20px}
+.host.brooke .who{color:var(--rasp)} .host.robin .who{color:var(--teal)}
+.host .state{font-weight:600;margin-top:2px}
+.host .state.approve{color:var(--ok)} .host .state.revise{color:#a5431f} .host .state.reject{color:var(--warn)} .host .state.none{color:var(--soft)}
+.host .lastnote{margin-top:6px;font-size:14px;white-space:pre-wrap}
+.actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.actions button,.btn{border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.b-approve{background:var(--ok);color:#fff}
+.b-revise{background:var(--coral);color:#fff}
+.b-reject{background:transparent;color:var(--warn);border:1.5px solid var(--warn)!important}
+.b-main{background:var(--teal);color:var(--cream)}
+.b-ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)!important}
+button:disabled{opacity:.5;cursor:default}
+.notebox{margin-top:10px;display:none}
+.notebox.open{display:block}
+.notebox textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;resize:vertical}
+.notebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.notebox .hint{font-size:13px;color:var(--soft);margin-bottom:6px}
+details.hist{border-top:1px solid var(--line);padding:12px 20px}
+details.hist summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:14px}
+.log{list-style:none;margin-top:10px}
+.log li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.log li:last-child{border-bottom:0}
+.log .when{color:var(--soft);font-size:12.5px}
+.log .n{white-space:pre-wrap;margin-top:2px}
+.who-b{color:var(--rasp);font-weight:600} .who-r{color:var(--teal);font-weight:600} .who-a{color:var(--ink);font-weight:600}
+
+/* admin */
+.admin{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.admin h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;color:var(--teal);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:3px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.field.full{grid-column:1/-1}
+.adminbar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.admin-item{border-top:1px solid var(--line);padding:12px 20px;background:#fbf7f0}
+.admin-item .grid2{margin-top:8px}
+table.alllog{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.alllog th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:6px 8px;border-bottom:1.5px solid var(--line)}
+table.alllog td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.alllog td.n{white-space:pre-wrap}
+.archived-pill{background:#ddd;color:#555}
+@media (max-width:720px){.hosts,.grid2{grid-template-columns:1fr} .item h2{font-size:21px} table.alllog{font-size:12.5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Off Script<small>Review room</small></div>
+    <div class="me" id="me"></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div id="app"><div class="msg">Loading your review list.</div></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+// Backend settings. On this computer the local test server answers; online it is Supabase.
+const LOCAL = ['127.0.0.1', 'localhost'].includes(location.hostname);
+const API_URL = LOCAL ? location.origin : 'SUPABASE_URL_HERE';
+const API_KEY = LOCAL ? 'local' : 'SUPABASE_PUBLISHABLE_KEY_HERE';
+
+const token = new URLSearchParams(location.hash.slice(1)).get('k') || '';
+let DATA = null, FILTER = 'todo';
+
+const KIND = { episode: 'Full episode', reel: 'Reel', cover: 'Cover', graphic: 'Graphic', other: 'Other' };
+const HOSTS = [['brooke', 'Brooke'], ['robin', 'Robin']];
+const STATE = { approve: 'Approved', revise: 'Asked for revisions', reject: 'Rejected', none: 'Not reviewed yet' };
+const STATUS = { approved: 'Approved by both', changes: 'Revisions requested', waiting: 'Waiting for review' };
+const ACT = { upload: 'shared a new version', approve: 'approved', revise: 'asked for revisions', reject: 'rejected',
+  archive: 'archived this item', unarchive: 'restored this item', setting: 'changed a setting' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = t => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+const whoClass = r => r === 'brooke' ? 'who-b' : r === 'robin' ? 'who-r' : 'who-a';
+const whoName = (r, n) => r === 'admin' ? n + ' (Kinetic)' : n;
+
+async function call(fn, args) {
+  const res = await fetch(`${API_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', apikey: API_KEY, authorization: `Bearer ${API_KEY}` },
+    body: JSON.stringify({ p_token: token, ...args })
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((body && body.message) || 'Something went wrong. Please try again.');
+  return body;
+}
+
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 2600); }
+
+function previewHtml(url) {
+  let m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || url.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/);
+  if (m) return `<iframe src="https://drive.google.com/file/d/${esc(m[1])}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+  if (/^https:\/\/[^ ]+\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url)) return `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;plain&quot;>Preview could not load here. Use the link below.</div>'">`;
+  if (/^https:\/\/[^ ]+\.(mp4|mov|webm)(\?.*)?$/i.test(url)) return `<video src="${esc(url)}" controls preload="metadata"></video>`;
+  return `<div class="plain">Preview opens in a new tab.</div>`;
+}
+
+function needsMe(it) {
+  const r = DATA.me.role;
+  if (r === 'admin') return it.status !== 'approved' && !it.archived;
+  return !it[r] && it.status !== 'approved';
+}
+
+function hostBox(it, role, name) {
+  const st = it[role] || 'none';
+  const last = it.events.find(e => e.actor_role === role && e.version_no === it.current.version_no && ['approve', 'revise', 'reject'].includes(e.action));
+  const mine = DATA.me.role === role;
+  const locked = it.status === 'approved' || it.archived;
+  let actions = '';
+  if (mine && !locked) {
+    actions = `<div class="actions">
+        <button class="b-approve" data-act="approve" data-id="${it.id}">${st === 'approve' ? 'Approved' : 'Approve'}</button>
+        <button class="b-revise" data-open="revise" data-id="${it.id}">Request revisions</button>
+        <button class="b-reject" data-open="reject" data-id="${it.id}">Reject</button>
+      </div>
+      <div class="notebox" id="nb-${it.id}">
+        <div class="hint" id="nh-${it.id}"></div>
+        <textarea id="nt-${it.id}" maxlength="4000" placeholder="What should change?"></textarea>
+        <div class="row"><button class="btn b-main" data-send="${it.id}">Send</button><button class="btn b-ghost" data-close="${it.id}">Cancel</button></div>
+      </div>`;
+  }
+  return `<div class="host ${role}">
+      <div class="who">${name}${mine ? ' (you)' : ''}</div>
+      <div class="state ${st}">${STATE[st]}</div>
+      ${last && last.note ? `<div class="lastnote">${esc(last.note)}</div>` : ''}
+      ${last ? `<div class="when">${when(last.created_at)}</div>` : ''}
+      ${actions}
+    </div>`;
+}
+
+function itemHtml(it) {
+  const admin = DATA.me.role === 'admin';
+  const over = it.over_limit;
+  const hist = it.events.map(e => `<li><span class="${whoClass(e.actor_role)}">${esc(whoName(e.actor_role, e.actor_name))}</span> ${ACT[e.action] || esc(e.action)}${e.version_no ? ` (version ${e.version_no})` : ''}
+      <div class="when">${when(e.created_at)}</div>${e.note ? `<div class="n">${esc(e.note)}</div>` : ''}</li>`).join('');
+  const adminBox = admin ? `<div class="admin-item">
+      <strong>Kinetic: share a new version</strong> <span class="when">(starts a new round and clears both decisions)</span>
+      <div class="grid2">
+        <div class="field"><label>Preview link (Google Drive or https file link)</label><input id="nv-url-${it.id}" placeholder="https://drive.google.com/file/d/..."></div>
+        <div class="field"><label>What changed</label><input id="nv-note-${it.id}"></div>
+      </div>
+      <div class="adminbar"><button class="btn b-main" data-newver="${it.id}">Share version ${it.current.version_no + 1}</button>
+      <button class="btn b-ghost" data-archive="${it.id}" data-to="${!it.archived}">${it.archived ? 'Restore item' : 'Archive item'}</button></div>
+    </div>` : '';
+  return `<article class="item${over ? ' over' : ''}" id="item-${it.id}">
+    <div class="head">
+      <div>
+        <h2>${esc(it.title)}</h2>
+        <div class="meta"><span class="tag">${KIND[it.kind] || esc(it.kind)}</span>${it.archived ? '<span class="tag archived-pill">Archived</span>' : ''}
+          <span>Version ${it.current.version_no}</span><span>&middot;</span>
+          <span class="rounds">Revisions used: ${it.rounds_used} of ${it.rounds_limit}</span></div>
+      </div>
+      <span class="status ${it.status}">${STATUS[it.status]}</span>
+    </div>
+    ${over ? `<div class="overflag">Past the ${it.rounds_limit} included revision rounds (${it.rounds_used} used). Kinetic will check in with you both before more changes.</div>` : ''}
+    ${it.description ? `<div class="desc">${esc(it.description)}</div>` : ''}
+    ${it.current.note ? `<div class="vnote"><strong>From Kinetic:</strong> ${esc(it.current.note)}</div>` : ''}
+    <div class="preview">${previewHtml(it.current.preview_url)}</div>
+    <a class="openlink" href="${esc(it.current.preview_url)}" target="_blank" rel="noopener noreferrer">Open version ${it.current.version_no} in a new tab</a>
+    <div class="hosts">${HOSTS.map(([r, n]) => hostBox(it, r, n)).join('')}</div>
+    ${adminBox}
+    <details class="hist"><summary>Full history (${it.events.length})</summary><ul class="log">${hist}</ul></details>
+  </article>`;
+}
+
+function adminTop() {
+  return `<section class="admin">
+    <h3>Add something for review</h3>
+    <div class="grid2">
+      <div class="field"><label>Title</label><input id="ni-title" placeholder="Episode 2 full cut"></div>
+      <div class="field"><label>Type</label><select id="ni-kind">${Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+      <div class="field full"><label>Preview link (Google Drive or https file link)</label><input id="ni-url" placeholder="https://drive.google.com/file/d/..."></div>
+      <div class="field"><label>Short description (optional)</label><input id="ni-desc"></div>
+      <div class="field"><label>Note to Brooke and Robin (optional)</label><input id="ni-note"></div>
+    </div>
+    <div class="adminbar"><button class="btn b-main" id="ni-go">Add for review</button></div>
+    <h3 style="margin-top:22px">Settings</h3>
+    <div class="adminbar">
+      <div class="field"><label>Included revision rounds per item</label><input id="lim" type="number" min="0" max="20" value="${DATA.revision_limit}" style="width:120px"></div>
+      <button class="btn b-ghost" id="lim-go">Save</button>
+    </div>
+  </section>`;
+}
+
+function adminLog() {
+  const rows = DATA.log.map(e => `<tr><td class="when">${when(e.created_at)}</td>
+      <td class="${whoClass(e.actor_role)}">${esc(whoName(e.actor_role, e.actor_name))}</td>
+      <td>${ACT[e.action] || esc(e.action)}</td>
+      <td>${e.item_title ? esc(e.item_title) + (e.version_no ? ` (v${e.version_no})` : '') : ''}</td>
+      <td class="n">${esc(e.note)}</td></tr>`).join('');
+  return `<section class="admin"><h3>Everything, newest first</h3>
+    <div style="overflow-x:auto"><table class="alllog"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Note</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="5">Nothing yet.</td></tr>'}</tbody></table></div></section>`;
+}
+
+function render() {
+  const r = DATA.me.role, admin = r === 'admin';
+  document.getElementById('me').className = 'me as-' + r;
+  document.getElementById('me').innerHTML = `<span class="dot"></span>${admin ? esc(DATA.me.name) + ', Kinetic admin' : 'Reviewing as ' + esc(DATA.me.name)}`;
+  const items = DATA.items;
+  const lists = {
+    todo: items.filter(needsMe),
+    changes: items.filter(i => i.status === 'changes' && !i.archived),
+    approved: items.filter(i => i.status === 'approved' && !i.archived),
+    all: items.filter(i => !i.archived),
+  };
+  if (admin) lists.archived = items.filter(i => i.archived);
+  const names = { todo: admin ? 'Open' : 'Needs your review', changes: 'Revisions requested', approved: 'Approved', all: 'All', archived: 'Archived' };
+  if (!lists[FILTER]) FILTER = 'todo';
+  const shown = lists[FILTER];
+  const empty = FILTER === 'todo' && !admin ? 'You are all caught up. Nothing is waiting on you.' : 'Nothing here right now.';
+  document.getElementById('app').innerHTML = `
+    <div class="intro">
+      <div><h1>${admin ? 'Every item, both hosts' : 'Your review list'}</h1>
+      <p>${admin ? 'Everything Brooke and Robin have seen, decided and said. Nothing here is ever deleted.'
+        : 'Approve, ask for revisions or reject each piece on your own. Nothing goes out until you both say yes. Each piece includes ' + DATA.revision_limit + ' rounds of revisions.'}</p></div>
+      <div class="tabs">${Object.keys(lists).map(k => `<button class="${k === FILTER ? 'on' : ''}" data-filter="${k}">${names[k]}<span class="n">${lists[k].length}</span></button>`).join('')}</div>
+    </div>
+    ${admin ? adminTop() : ''}
+    ${shown.length ? shown.map(itemHtml).join('') : `<div class="msg">${empty}</div>`}
+    ${admin ? adminLog() : ''}`;
+}
+
+async function load() {
+  if (!token) { document.getElementById('app').innerHTML = '<div class="msg err">This page needs your private review link. Please use the link Kinetic sent you.</div>'; return; }
+  try { DATA = await call('osr_load', {}); render(); }
+  catch (e) { document.getElementById('app').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+
+async function act(fn, args, done) {
+  try { await call(fn, args); toast(done); DATA = await call('osr_load', {}); render(); }
+  catch (e) { toast(e.message); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  const item = id => DATA.items.find(i => i.id === Number(id));
+  if (d.filter) { FILTER = d.filter; render(); }
+  else if (d.act === 'approve') { const it = item(d.id); act('osr_decide', { p_item: it.id, p_version: it.current.id, p_action: 'approve', p_note: '' }, 'Approved. Thank you.'); }
+  else if (d.open) {
+    const box = document.getElementById('nb-' + d.id); box.classList.add('open'); box.dataset.mode = d.open;
+    document.getElementById('nh-' + d.id).textContent = d.open === 'reject'
+      ? 'Rejecting sends this back for a new approach. It uses one revision round. Please say why.'
+      : 'Tell Kinetic what to change. This uses one revision round.';
+    document.getElementById('nt-' + d.id).focus();
+  }
+  else if (d.close) document.getElementById('nb-' + d.close).classList.remove('open');
+  else if (d.send) {
+    const it = item(d.send), box = document.getElementById('nb-' + d.send), note = document.getElementById('nt-' + d.send).value.trim();
+    if (!note) { toast('Please add a note first.'); return; }
+    act('osr_decide', { p_item: it.id, p_version: it.current.id, p_action: box.dataset.mode, p_note: note },
+      box.dataset.mode === 'reject' ? 'Rejected. Kinetic will see your note.' : 'Sent. Kinetic will see your note.');
+  }
+  else if (b.id === 'ni-go') {
+    const v = id => document.getElementById(id).value.trim();
+    act('osr_add_item', { p_title: v('ni-title'), p_kind: v('ni-kind'), p_preview_url: v('ni-url'), p_description: v('ni-desc'), p_note: v('ni-note') }, 'Added for review.');
+  }
+  else if (b.id === 'lim-go') act('osr_set_limit', { p_limit: Number(document.getElementById('lim').value) }, 'Setting saved.');
+  else if (d.newver) act('osr_add_version', { p_item: Number(d.newver), p_preview_url: document.getElementById('nv-url-' + d.newver).value.trim(), p_note: document.getElementById('nv-note-' + d.newver).value.trim() }, 'New version shared. Both decisions start fresh.');
+  else if (d.archive) act('osr_set_archived', { p_item: Number(d.archive), p_archived: d.to === 'true' }, d.to === 'true' ? 'Archived.' : 'Restored.');
+});
+
+window.addEventListener('hashchange', () => location.reload());
+load();
+</script>
+</body>
+</html>
