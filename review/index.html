@@ -225,7 +225,7 @@ function itemHtml(it) {
       </div>
       <span class="status ${it.status}">${STATUS[it.status]}</span>
     </div>
-    ${over ? `<div class="overflag">Past the ${it.rounds_limit} included revision rounds (${it.rounds_used} used). Kinetic will check in with you both before more changes.</div>` : ''}
+    ${over ? `<div class="overflag">Past the ${it.rounds_limit} included revision rounds: ${it.extra_rounds} extra ${it.extra_rounds === 1 ? 'round' : 'rounds'} at $${DATA.extra_round_fee} each ($${it.extra_fee} so far).</div>` : ''}
     ${it.description ? `<div class="desc">${esc(it.description)}</div>` : ''}
     ${it.current.note ? `<div class="vnote"><strong>From Kinetic:</strong> ${esc(it.current.note)}</div>` : ''}
     <div class="preview">${previewHtml(it.current.preview_url)}</div>
@@ -251,6 +251,8 @@ function adminTop() {
     <div class="adminbar">
       <div class="field"><label>Included revision rounds per item</label><input id="lim" type="number" min="0" max="20" value="${DATA.revision_limit}" style="width:120px"></div>
       <button class="btn b-ghost" id="lim-go">Save</button>
+      <div class="field"><label>Fee per extra round ($)</label><input id="fee" type="number" min="0" max="10000" value="${DATA.extra_round_fee}" style="width:120px"></div>
+      <button class="btn b-ghost" id="fee-go">Save</button>
     </div>
   </section>`;
 }
@@ -286,7 +288,7 @@ function render() {
     <div class="intro">
       <div><h1>${admin ? 'Every item, both hosts' : 'Your review list'}</h1>
       <p>${admin ? 'Everything Brooke and Robin have seen, decided and said. Nothing here is ever deleted.'
-        : 'Approve, ask for revisions or reject each piece on your own. Nothing goes out until you both say yes. Each piece includes ' + DATA.revision_limit + ' rounds of revisions.'}</p></div>
+        : 'Approve, ask for revisions or reject each piece on your own. Nothing goes out until you both say yes. Each piece includes ' + DATA.revision_limit + ' rounds of revisions; each round after that is $' + DATA.extra_round_fee + '.'}</p></div>
       <div class="tabs">${Object.keys(lists).map(k => `<button class="${k === FILTER ? 'on' : ''}" data-filter="${k}">${names[k]}<span class="n">${lists[k].length}</span></button>`).join('')}</div>
     </div>
     ${admin ? adminTop() : ''}
@@ -313,9 +315,15 @@ document.addEventListener('click', e => {
   else if (d.act === 'approve') { const it = item(d.id); act('osr_decide', { p_item: it.id, p_version: it.current.id, p_action: 'approve', p_note: '' }, 'Approved. Thank you.'); }
   else if (d.open) {
     const box = document.getElementById('nb-' + d.id); box.classList.add('open'); box.dataset.mode = d.open;
-    document.getElementById('nh-' + d.id).textContent = d.open === 'reject'
-      ? 'Rejecting sends this back for a new approach. It uses one revision round. Please say why.'
-      : 'Tell Kinetic what to change. This uses one revision round.';
+    const it = item(d.id);
+    const roundNote = it.current_has_changes
+      ? 'This joins the revision round already open on this version.'
+      : it.rounds_used >= it.rounds_limit
+        ? `This starts revision round ${it.rounds_used + 1}, past the ${it.rounds_limit} included, at $${DATA.extra_round_fee}.`
+        : `This uses revision round ${it.rounds_used + 1} of ${it.rounds_limit}.`;
+    document.getElementById('nh-' + d.id).textContent = (d.open === 'reject'
+      ? 'Rejecting sends this back for a new approach. Please say why. '
+      : 'Tell Kinetic what to change. ') + roundNote;
     document.getElementById('nt-' + d.id).focus();
   }
   else if (d.close) document.getElementById('nb-' + d.close).classList.remove('open');
@@ -329,6 +337,7 @@ document.addEventListener('click', e => {
     const v = id => document.getElementById(id).value.trim();
     act('osr_add_item', { p_title: v('ni-title'), p_kind: v('ni-kind'), p_preview_url: v('ni-url'), p_description: v('ni-desc'), p_note: v('ni-note') }, 'Added for review.');
   }
+  else if (b.id === 'fee-go') act('osr_set_fee', { p_fee: Number(document.getElementById('fee').value) }, 'Setting saved.');
   else if (b.id === 'lim-go') act('osr_set_limit', { p_limit: Number(document.getElementById('lim').value) }, 'Setting saved.');
   else if (d.newver) act('osr_add_version', { p_item: Number(d.newver), p_preview_url: document.getElementById('nv-url-' + d.newver).value.trim(), p_note: document.getElementById('nv-note-' + d.newver).value.trim() }, 'New version shared. Both decisions start fresh.');
   else if (d.archive) act('osr_set_archived', { p_item: Number(d.archive), p_archived: d.to === 'true' }, d.to === 'true' ? 'Archived.' : 'Restored.');
