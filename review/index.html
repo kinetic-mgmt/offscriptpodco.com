@@ -185,7 +185,6 @@ function hostBox(it, role, name) {
     actions = `<div class="actions">
         <button class="b-approve" data-act="approve" data-id="${it.id}">${st === 'approve' ? 'Approved' : 'Approve'}</button>
         <button class="b-revise" data-open="revise" data-id="${it.id}">Request revisions</button>
-        <button class="b-reject" data-open="reject" data-id="${it.id}">Reject</button>
       </div>
       <div class="notebox" id="nb-${it.id}">
         <div class="hint" id="nh-${it.id}"></div>
@@ -289,7 +288,7 @@ function render() {
     <div class="intro">
       <div><h1>${admin ? 'Every item, both hosts' : 'Your review list'}</h1>
       <p>${admin ? 'Everything Brooke and Robin have seen, decided and said. Nothing here is ever deleted.'
-        : 'Approve, ask for revisions or reject each piece on your own. Nothing goes out until you both say yes. Each piece includes ' + DATA.revision_limit + ' rounds of revisions; each round after that is $' + DATA.extra_round_fee + '.'}</p></div>
+        : 'Approve or ask for revisions on each piece on your own. Nothing goes out until you both say yes. Each piece includes ' + DATA.revision_limit + ' rounds of revisions; each round after that is $' + DATA.extra_round_fee + '.'}</p></div>
       <div class="tabs">${Object.keys(lists).map(k => `<button class="${k === FILTER ? 'on' : ''}" data-filter="${k}">${names[k]}<span class="n">${lists[k].length}</span></button>`).join('')}</div>
     </div>
     ${admin ? adminTop() : ''}
