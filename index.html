@@ -98,6 +98,8 @@ h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(38
 .ep .num{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rasp)}
 .ep h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:36px;color:var(--teal);margin-top:6px;line-height:1.1}
 .ep p{margin-top:12px;font-size:17px;max-width:560px}
+.ep-links{display:flex;flex-wrap:wrap;gap:10px}.ep-links[hidden],.tag[hidden]{display:none}a.tag{text-decoration:none}a.tag:hover{background:var(--teal);color:var(--cream)}
+.hero-logo{display:block;width:min(100%,560px);height:auto}@media (max-width:860px){.hero-logo{margin:0 auto;width:min(86vw,420px)}}
 .tag{display:inline-block;margin-top:18px;background:var(--cream);color:var(--teal);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
 
 /* follow */
@@ -146,8 +148,7 @@ footer a{color:var(--cream)}
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <h1><span class="o">Off</span> <span class="s">Script</span></h1>
-      <span class="pill">with Brooke <b>+</b> Robin</span>
+      <h1><img class="hero-logo" src="img/logo.webp" alt="Going Off Script with Brooke and Robin" width="1100" height="472"></h1>
       <p class="lede">Two friends, one table, real conversations about life, business, faith and friendship. Pour a glass and pull up a chair.</p>
       <div class="listen" id="listen">
         <a class="btn" data-platform="spotify" href="https://open.spotify.com/show/18CwBfzeWdiajxZ4DJAagT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.1a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9a.82.82 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.82.82 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1Zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7Z"/></svg>Listen on Spotify</a>
@@ -210,9 +211,14 @@ footer a{color:var(--cream)}
       <img src="img/cover.webp" alt="Off Script cover art" loading="lazy">
       <div>
         <div class="num">Episode one</div>
-        <h3>Where it all started</h3>
+        <h3>Pull Up a Chair</h3>
         <p>Brooke and Robin sit down at Blockman's Chophouse to talk about how they met, why they started Off Script and what they would never say on the record anywhere else.</p>
-        <span class="tag">Coming soon</span>
+        <span class="tag" id="ep-soon">Out Monday, December 28</span>
+        <div class="ep-links" id="ep-links" hidden>
+          <a class="tag" href="https://www.youtube.com/@offscriptpodco" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="tag" href="https://open.spotify.com/show/18CwBfzeWdiajxZ4DJAagT" target="_blank" rel="noopener">Listen on Spotify</a>
+          <a class="tag" href="https://podcasts.apple.com/us/podcast/off-script/id6848297131" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
+        </div>
       </div>
     </div>
   </div>
@@ -238,6 +244,6 @@ footer a{color:var(--cream)}
     <span>Guests and partnerships: <a href="mailto:offscriptpodco@gmail.com">offscriptpodco@gmail.com</a></span>
   </div>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();if(Date.now()>=Date.parse('2026-12-28T07:00:00-06:00')){document.getElementById('ep-soon').hidden=true;document.getElementById('ep-links').hidden=false}</script>
 </body>
 </html>
